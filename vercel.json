@@ -1,5 +1,8 @@
 {
   "$comment": "Deployment-time security headers + SPA rewrite. Applies on Vercel. For Netlify, translate to a public/_headers file. Tighten the CSP connect-src to your real backend + Firebase domains before production.",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
   "headers": [
     {
