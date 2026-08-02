@@ -1,0 +1,22 @@
+{
+  "$comment": "Deployment-time security headers + SPA rewrite. Applies on Vercel. For Netlify, translate to a public/_headers file. Tighten the CSP connect-src to your real backend + Firebase domains before production.",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://apis.google.com https://www.gstatic.com https://www.google.com; frame-src 'self' https://knockmedic-healthcare.firebaseapp.com https://www.google.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://REPLACE_WITH_BACKEND_HTTPS_URL; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    }
+  ]
+}

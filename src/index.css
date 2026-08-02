@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+
+/*
+ * KnockMedic — Ink-Blue design system.
+ * Legacy token NAMES (primary/navy/border/text-secondary/…) are preserved so
+ * existing markup keeps working, but their VALUES are remapped to the ink-blue
+ * palette. New named tokens (midnight-ink, electric-blue, cobalt-surface,
+ * frost-border, lavender-wash, slate, mist, paper) are added for accurate work.
+ *
+ * COLOR RULE: Electric Blue / Cobalt are accents & washes ONLY. Every primary
+ * CTA is filled Midnight Ink (#091135) with white text.
+ */
+@theme {
+  /* ── Ink-blue named tokens ── */
+  --color-midnight-ink: #091135;   /* primary text, headings, nav, CTA fill */
+  --color-electric-blue: #0f77ff;  /* accent: tag outlines, focus rings, dividers */
+  --color-cobalt-surface: #127ee3; /* decorative wash / soft emphasis */
+  --color-graphite: #000000;       /* deepest accents, sparingly */
+  --color-slate: #36394a;          /* secondary muted text */
+  --color-mist: #b1bbcd;           /* soft shadow / focus glow / deep divider */
+  --color-frost-border: #e1e9f0;   /* hairline borders */
+  --color-lavender-wash: #f5f3ff;  /* content-zone background tint */
+  --color-paper: #ffffff;          /* canvas & card surface */
+
+  /* Back-compat aliases (old names → ink-blue values) */
+  --color-obsidian: #091135;
+  --color-ink: #091135;
+  --color-paper-white: #ffffff;
+  --color-cloud-gray: #f2f5fa;       /* neutral cool wash (chips / hover) */
+  --color-sky-tint: #e8f1ff;         /* light electric-blue wash (accent chips) */
+  --color-charcoal: #36394a;         /* → Slate */
+  --color-surgical-blue: #0f77ff;    /* → Electric Blue */
+  --color-sky-canvas: #127ee3;       /* → Cobalt */
+
+  --color-primary: #091135;          /* Midnight Ink — filled CTA */
+  --color-primary-hover: #16204d;    /* lighter ink lift on hover */
+  --color-primary-light: #eef2ff;    /* selected/active surface tint */
+  --color-primary-lighter: #f5f7fc;  /* faint tinted surface */
+  --color-navy: #091135;             /* headings / strong text → Midnight Ink */
+  --color-navy-soft: #232a44;
+  --color-cyan: #0f77ff;             /* accent → Electric Blue */
+  --color-cyan-light: #127ee3;       /* → Cobalt */
+  --color-surface: #ffffff;          /* Paper */
+  --color-surface-secondary: #f7f9fc;/* cool paper canvas */
+  --color-surface-tertiary: #eef2f8;
+  --color-border: #e1e9f0;           /* Frost Border hairline */
+  --color-border-light: #eef3f8;
+  --color-text: #091135;             /* Midnight Ink */
+  --color-text-secondary: #36394a;   /* Slate */
+  --color-text-tertiary: #6b7488;    /* muted slate (metadata) */
+
+  /* ── Single typeface: Inter variable throughout ── */
+  --font-sans: 'InterVar', 'Inter var', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'InterVar', 'Inter var', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-family-sans: 'InterVar', 'Inter var', 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* ── Radius: inputs 8 / buttons 8 / cards 12 — no full-pill in this version ── */
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --radius-card: 12px;
+  --radius-input: 8px;
+  --radius-pill: 8px;   /* legacy 'pill' usages collapse to an 8px chip */
+  --radius-icon: 8px;
+
+  /* ── Shadows: soft Mist-toned, never heavy/dark ── */
+  --shadow-sm: rgba(9, 17, 53, 0.04) 0px 1px 2px 0px;
+  --shadow-md: rgba(9, 17, 53, 0.05) 0px 1px 2px 0px, rgba(9, 17, 53, 0.05) 0px 4px 8px -2px;
+  --shadow-lg: rgba(9, 17, 53, 0.05) 0px 2px 6px -1px, rgba(9, 17, 53, 0.06) 0px 8px 20px -4px;
+  --shadow-xl: rgba(9, 17, 53, 0.06) 0px 8px 24px -6px, rgba(177, 187, 205, 0.30) 0px 16px 48px -12px;
+  --shadow-2xl: rgba(9, 17, 53, 0.08) 0px 12px 32px -8px, rgba(177, 187, 205, 0.35) 0px 24px 64px -16px;
+  --shadow-subtle: rgba(9, 17, 53, 0.04) 0px 1px 2px 0px;
+  --shadow-subtle-2: rgba(9, 17, 53, 0.05) 0px 1px 2px 0px, rgba(9, 17, 53, 0.05) 0px 4px 8px -2px;
+  --shadow-subtle-3: rgba(9, 17, 53, 0.05) 0px 2px 6px -1px, rgba(9, 17, 53, 0.06) 0px 8px 20px -4px;
+
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-fade-up: fade-up 0.5s ease-out;
+  --animate-scale-in: scale-in 0.3s ease-out;
+  --animate-shimmer: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scale-in { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+html { scroll-behavior: smooth; }
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--color-text);
+  background: var(--color-surface-secondary);
+  /* Signature: positive tracking on body copy. */
+  letter-spacing: 0.005em;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/*
+ * Signature typography: a SINGLE typeface with POSITIVE letter-spacing that
+ * widens with size. Applied to elements that don't carry an explicit tracking
+ * utility; larger display type gets progressively looser tracking.
+ */
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-weight: 600; line-height: 1.25; }
+h1 { letter-spacing: 0.014em; }
+h2 { letter-spacing: 0.011em; }
+h3 { letter-spacing: 0.009em; }
+h4, h5, h6 { letter-spacing: 0.007em; }
+.text-display { letter-spacing: 0.018em; }
+.tracking-signature { letter-spacing: 0.01em; }
+small, .text-caption { letter-spacing: 0.004em; }
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-frost-border);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.25s cubic-bezier(0.32,0.72,0,1), transform 0.25s cubic-bezier(0.32,0.72,0,1), border-color 0.25s ease;
+}
+.card:hover { box-shadow: var(--shadow-lg); }
+.card-hoverable { cursor: pointer; }
+.card-hoverable:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: #cdd9e8; }
+
+/* Electric-blue focus ring on all interactive elements. */
+*:focus-visible { outline: 2px solid rgba(15, 119, 255, 0.55); outline-offset: 2px; }
+
+button, a, input, select, textarea { transition: all 0.2s cubic-bezier(0.32,0.72,0,1); }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cdd6e4; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-mist); }

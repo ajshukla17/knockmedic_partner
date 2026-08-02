@@ -1,0 +1,78 @@
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
+import RootRedirect from './components/RootRedirect';
+import Spinner from './components/Spinner';
+import { ROUTES } from './lib/routing';
+
+// Route-based code splitting — every page is lazy.
+const Login = lazy(() => import('./pages/Login'));
+const Onboarding = lazy(() => import('./pages/Onboarding'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Appointments = lazy(() => import('./pages/Appointments'));
+const Wallet = lazy(() => import('./pages/Wallet'));
+const Availability = lazy(() => import('./pages/Availability'));
+const LabOnboarding = lazy(() => import('./pages/LabOnboarding'));
+const LabDashboard = lazy(() => import('./pages/LabDashboard'));
+const LabBookings = lazy(() => import('./pages/LabBookings'));
+const TestCatalog = lazy(() => import('./pages/TestCatalog'));
+const NotAuthorized = lazy(() => import('./pages/NotAuthorized'));
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Suspense fallback={<Spinner />}>
+          <Routes>
+            <Route path="/" element={<RootRedirect />} />
+            <Route path={ROUTES.LOGIN} element={<Login />} />
+
+            <Route
+              path={ROUTES.ONBOARDING}
+              element={<ProtectedRoute allow={[ROUTES.ONBOARDING]}><Onboarding /></ProtectedRoute>}
+            />
+            <Route
+              path={ROUTES.DASHBOARD}
+              element={<ProtectedRoute allow={[ROUTES.DASHBOARD]}><Dashboard /></ProtectedRoute>}
+            />
+            <Route
+              path={ROUTES.APPOINTMENTS}
+              element={<ProtectedRoute allow={[ROUTES.DASHBOARD]}><Appointments /></ProtectedRoute>}
+            />
+            <Route
+              path={ROUTES.WALLET}
+              element={<ProtectedRoute allow={[ROUTES.DASHBOARD]}><Wallet /></ProtectedRoute>}
+            />
+            <Route
+              path={ROUTES.AVAILABILITY}
+              element={<ProtectedRoute allow={[ROUTES.DASHBOARD]}><Availability /></ProtectedRoute>}
+            />
+            <Route
+              path={ROUTES.LAB_ONBOARDING}
+              element={<ProtectedRoute allow={[ROUTES.LAB_ONBOARDING]}><LabOnboarding /></ProtectedRoute>}
+            />
+            <Route
+              path={ROUTES.LAB_DASHBOARD}
+              element={<ProtectedRoute allow={[ROUTES.LAB_DASHBOARD]}><LabDashboard /></ProtectedRoute>}
+            />
+            <Route
+              path={ROUTES.LAB_BOOKINGS}
+              element={<ProtectedRoute allow={[ROUTES.LAB_DASHBOARD]}><LabBookings /></ProtectedRoute>}
+            />
+            <Route
+              path={ROUTES.TEST_CATALOG}
+              element={<ProtectedRoute allow={[ROUTES.LAB_DASHBOARD]}><TestCatalog /></ProtectedRoute>}
+            />
+            <Route
+              path={ROUTES.NOT_AUTHORIZED}
+              element={<ProtectedRoute allow={[ROUTES.NOT_AUTHORIZED]}><NotAuthorized /></ProtectedRoute>}
+            />
+
+            <Route path="*" element={<RootRedirect />} />
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
